@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+.Rproj.user/
+*.Rproj
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and outputs are not part of the code deposit
+*.rds
+*.h5ad
+*.pdf
+*.png
