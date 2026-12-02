@@ -1,6 +1,5 @@
-# Variation in in-vitro response to F508del-CFTR modulators associates with cell-type composition of nasal cell cultures
+# Donor-matched fresh and cultured nasal epithelial samples, reveal gene pathways associated with response to Elexacaftor/Tezacaftor/Ivacaftor
 
-Analysis code for the manuscript by Gunawardena\*, Utkina\*, Bozoky\*, Du, Huan, Jiang, Laselva, Bartlett, Ouyang, Avolio, Shaw, Daoud, Langeveld, Oteng, Eckford, Gonska, Moraes, Ratjen, Parkinson and Bear (\* co-first authors).
 
 This repository contains the R scripts and Jupyter notebooks used for:
 
