@@ -1,14 +1,18 @@
 # Donor-matched fresh and cultured nasal epithelial samples, reveal gene pathways associated with response to Elexacaftor/Tezacaftor/Ivacaftor
 
 
-This repository contains the R scripts and Jupyter notebooks used for:
+This repository contains the R scripts, Python scripts and Jupyter notebooks used for:
 
 - **single-cell RNA-seq** of 26 human nasal epithelial cultures (CF-F508del/F508del, CF-W1282X and non-CF donors);
-- **bulk RNA-seq** of nasal cultures from 34 F508del/F508del donors and non-CF donors, differentiated for 14 or 28 days at air–liquid interface.
+- **bulk RNA-seq** of nasal cultures from 34 F508del/F508del donors and non-CF donors, differentiated for 14 or 28 days at air–liquid interface;
+- **bulk RNA-seq** of fresh (uncultured) nasal brushings from CF donors;
+- **partial least squares (PLS) regression** relating bulk RNA-seq of fresh brushings and day-28 cultures to the Ussing chamber response and the clinical FEV1 response to ETI.
 
 ## Data availability
 
 Raw and processed sequencing data are available from [repository and accession numbers to be added].
+
+The input files of the PLS analysis (`pls/`) are not part of this repository: the TPM tables of the fresh brushings and day-28 cultures, the gene lists used for filtering, and the Ussing chamber and FEV1 responses per donor are available from [location to be added]. The header of `pls/15_pls_transcriptomic_score_vs_response.py` describes each file.
 
 ## Repository structure
 
