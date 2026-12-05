@@ -23,21 +23,23 @@ The plots are made by 16_pls_plot_scores.py from the tables written here.
 
 Inputs (all directly in DATA_DIR, not part of this repository):
   fresh_brush_rna_bulk_seq_data.tpm.tsv
-      TPM table of the fresh brushings; column 2 holds gene symbols,
-      columns 3 onwards hold one column per sample.
+      TPM table of the fresh brushings: column 'gene' holds gene symbols,
+      the other columns hold one sample each (named by donor ID).
   fresh_bulk_genes_le10_nonMT.txt
       Genes kept for the fresh data (sufficiently expressed, non-mitochondrial),
       one gene symbol per line.
   cultured_rna_bulk_seq_data.tpm.tsv
-      TPM table of the cultured samples (gene symbols as row names).
+      TPM table of the CF nasal cultures at the late time point (day 26-30,
+      called day 28 in the manuscript): column 'gene' holds gene symbols, the
+      other columns hold one sample each (sample name starts with donor ID).
   cultured_bulk_genes_le10_nonMT.txt
       Genes kept for the cultured data, one gene symbol per line.
   Ussing_chamber_responses.xlsx
-      Ussing chamber responses per donor (first column: donor ID;
-      second column: forskolin (FSK) stimulated response after ETI rescue;
-      third column: CFTR inhibitor response).
+      Ussing chamber response per donor (first column: donor ID; second
+      column: forskolin (FSK) stimulated response after ETI rescue).
   FEV1_responses_at_the_time_of_brush.xlsx
-      Clinical FEV1 data per donor (first column: donor ID).
+      Clinical response per donor (first column: donor ID; second column:
+      relative change in FEV1 after starting ETI).
 
 Outputs (in OUTPUT_DIR), for each analysis <name>:
   <name>_gene_contributions.csv   PLS weight and contribution of each gene
@@ -101,33 +103,22 @@ def filter_genes(tpm, gene_list_path):
 
 def read_fresh_expression():
     """TPM of the fresh nasal brushings: genes x samples."""
-    # Column 0 is the Ensembl ID, column 1 the gene symbol (used as index);
-    # the remaining columns are the samples.
     tpm = pd.read_csv(os.path.join(DATA_DIR, "fresh_brush_rna_bulk_seq_data.tpm.tsv"),
-                      sep="\t", index_col=1).iloc[:, 1:]
+                      sep="\t", index_col=0)
     return filter_genes(tpm, os.path.join(DATA_DIR, "fresh_bulk_genes_le10_nonMT.txt"))
 
 
 def read_cultured_expression():
     """TPM of the day-28 CF nasal cultures: genes x samples.
 
-    The table holds CF and non-CF cultures at two time points. Column names
-    look like 'CF080N1C_day_26_cultured_19_24592': the first 8 characters are
-    the donor ID and characters 13-14 are the day of culture. Only CF samples
-    from the late time point (day 26-30, called day 28 in the manuscript) are
-    kept, and the columns are renamed to the donor ID.
+    Sample names look like 'CF080N1C_day_26_cultured_19_24592'; the columns
+    are renamed to the donor ID (first 8 characters) so that they match the
+    response tables.
     """
     tpm = pd.read_csv(os.path.join(DATA_DIR, "cultured_rna_bulk_seq_data.tpm.tsv"),
                       sep="\t", index_col=0)
     tpm = filter_genes(tpm, os.path.join(DATA_DIR, "cultured_bulk_genes_le10_nonMT.txt"))
-
-    keep = {}
-    for column in tpm.columns:
-        donor, day = column[:8], column[13:15]
-        if column.startswith("CF") and day[0] in ("2", "3"):
-            keep[column] = donor
-    tpm = tpm[list(keep)]
-    tpm.columns = [keep[column] for column in tpm.columns]
+    tpm.columns = [column[:8] for column in tpm.columns]
     return tpm
 
 
@@ -135,8 +126,6 @@ def read_ussing_fsk_response():
     """Ussing chamber FSK-stimulated response after ETI rescue, per donor."""
     path = os.path.join(DATA_DIR, "Ussing_chamber_responses.xlsx")
     response = pd.read_excel(path, index_col=0)
-    # First data column: FSK response (second column, the CFTR inhibitor
-    # response, is not used here).
     return response.iloc[:, 0].dropna()
 
 
@@ -144,9 +133,7 @@ def read_relative_fev1_response():
     """Relative change in FEV1 after starting ETI, per donor."""
     path = os.path.join(DATA_DIR, "FEV1_responses_at_the_time_of_brush.xlsx")
     response = pd.read_excel(path, index_col=0)
-    # The column headers in the spreadsheet contain non-breaking spaces.
-    response.columns = [str(c).replace("\xa0", " ") for c in response.columns]
-    return response["FEV1 relative change (=<3mos? After ETI)"].dropna()
+    return response.iloc[:, 0].dropna()
 
 
 READ_EXPRESSION = {
