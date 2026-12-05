@@ -1,14 +1,18 @@
 # Donor-matched fresh and cultured nasal epithelial samples, reveal gene pathways associated with response to Elexacaftor/Tezacaftor/Ivacaftor
 
 
-This repository contains the R scripts and Jupyter notebooks used for:
+This repository contains the R scripts, Python scripts and Jupyter notebooks used for:
 
 - **single-cell RNA-seq** of 26 human nasal epithelial cultures (CF-F508del/F508del, CF-W1282X and non-CF donors);
-- **bulk RNA-seq** of nasal cultures from 34 F508del/F508del donors and non-CF donors, differentiated for 14 or 28 days at air–liquid interface.
+- **bulk RNA-seq** of nasal cultures from 34 F508del/F508del donors and non-CF donors, differentiated for 14 or 28 days at air–liquid interface;
+- **bulk RNA-seq** of fresh (uncultured) nasal brushings from CF donors;
+- **partial least squares (PLS) regression** relating bulk RNA-seq of fresh brushings and day-28 cultures to the Ussing chamber response and the clinical FEV1 response to ETI.
 
 ## Data availability
 
 Raw and processed sequencing data are available from [repository and accession numbers to be added].
+
+The input files of the PLS analysis (`pls/`) are not part of this repository: the TPM tables of the fresh brushings and day-28 cultures, the gene lists used for filtering, and the Ussing chamber and FEV1 responses per donor are available from [location to be added]. The header of `pls/15_pls_transcriptomic_score_vs_response.py` describes each file.
 
 ## Repository structure
 
@@ -17,6 +21,7 @@ single_cell/            scRNA-seq analyses (Seurat, MAST, Dirichlet regression, 
 single_cell/STREAM_notebooks/   pseudotime trajectory analysis (STREAM, Python)
 bulk/                   bulk RNA-seq analyses (DESeq2, fgsea, CIBERSORTx deconvolution, module scores)
 figures/                re-plots of imaging- and infection-related data
+pls/                    PLS regression of bulk RNA-seq on ETI response (Python)
 ```
 
 Scripts are numbered in the order in which they depend on each other. Each script starts with a header describing what it produces, its inputs and its outputs.
@@ -27,6 +32,8 @@ Scripts are numbered in the order in which they depend on each other. Each scrip
 Seurat, MAST, DESeq2, fgsea, DirichletReg, vegan, compositions, Tjazi (GitHub: thomazbastiaanssen/Tjazi), overlapping, clusterProfiler, ReactomePA, DOSE, topGO, gage, biomaRt, org.Hs.eg.db, org.Mm.eg.db, GO.db, KEGG.db, genefilter, FactoMineR, ggplot2, ggpubr, ggridges, ggrepel, ggsci, ggtext, ggpp, ggfortify, cowplot, ComplexHeatmap, circlize, pheatmap, RColorBrewer, wesanderson, BacArena (colour palette only), igraph, network, sna, ndtv, RCy3, dplyr, tidyr, tidyverse, reshape2, data.table, readxl, stringr, forcats, scales, Matrix.
 
 **Python** 3.7 with **STREAM** v1.1 (single-cell trajectory reconstruction).
+
+**Python** 3.10 for the PLS analysis (`pls/`): numpy, pandas, scipy, scikit-learn, openpyxl, matplotlib, seaborn; the versions used are pinned in `pls/requirements.txt`.
 
 **Other tools:** CIBERSORTx (web portal, https://cibersortx.stanford.edu) for deconvolution of bulk RNA-seq; Cytoscape (with RCy3) for the cell-type correlation network.
 
@@ -71,6 +78,21 @@ Some steps appear as commented-out code. They were run once interactively, and t
 | `09_bulk_DESeq2_CF_vs_nonCF_and_volcano_plots.R` | DESeq2 of CF vs non-CF cultures; volcano plots for CF vs non-CF and for strong vs poor responders | volcano plots, DEG tables |
 | `10_bulk_risk_module_scores_top30_top4_genes.R` | 30-gene and 4-gene risk module scores per donor and their correlation with functional response | score tables, scatter plots |
 | `11_bulk_modifier_genes_risk_module_infection_cell_composition.R` | CF modifier genes among responder DEGs (bulk and single-cell); predicted composition ordered by risk score; composition and risk score by chronic *Pseudomonas aeruginosa* infection (PERMANOVA, dispersion test, Dirichlet regression) | dot plots, bar plots, test results |
+
+### PLS regression on ETI response (Python)
+
+| Script | Analysis | Main outputs |
+|---|---|---|
+| `pls/15_pls_transcriptomic_score_vs_response.py` | One-component PLS regression of log2(TPM+1) expression (2,000 most variable genes, z-scored) on the response to ETI, for fresh brushings vs Ussing chamber FSK response, day-28 cultures vs Ussing chamber FSK response, and fresh brushings vs relative FEV1 change; donor-specific PLS scores, gene contributions, correlation with the response | gene contribution tables, score tables, summary statistics |
+| `pls/16_pls_plot_scores.py` | Donor-specific PLS score vs response, with regression line and 95% confidence interval | scatter plots |
+
+To run them, install the packages and run the two scripts in order. `DATA_DIR` is the folder that holds the six input files (TPM tables, gene lists, Ussing chamber and FEV1 responses; listed in the header of script 15), all at the same level. `OUTPUT_DIR` receives the tables and the figures.
+
+```bash
+pip install -r pls/requirements.txt
+python pls/15_pls_transcriptomic_score_vs_response.py DATA_DIR OUTPUT_DIR
+python pls/16_pls_plot_scores.py OUTPUT_DIR
+```
 
 ### Other
 
