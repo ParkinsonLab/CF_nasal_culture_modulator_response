@@ -1,8 +1,8 @@
 ####################################################################################################
 # 01 | scRNA-seq of 26 nasal cultures (11 CF-F508del, 5 CF-W1282X, 10 non-CF): QC, SCTransform,
 #      reference-based integration, clustering, cell-type labelling, cell-type proportions,
-#      CFTR expression, marker violin plots, cell-type correlation network, CIBERSORTx signature
-#      matrix and STREAM input files.
+#      CFTR expression, marker violin plots, cell-type correlation network and CIBERSORTx signature
+#      matrix.
 # 
 # Software        : Seurat v3.1 (R 4.x). Parts marked 'ON NIAGARA' ran on the HPC cluster, 'ON LOCAL PC' on a local computer.
 # Produces:
@@ -14,7 +14,6 @@
 #   CFTR expression on the UMAP, per genotype               (FeaturePlot_CFTR_26Nasal_<genotype>only_..._OrRd_plotMar24.pdf)
 #   CFTR expression per cell type and donor                 (CFTR tables, box/bar/dot plots, pairwise Wilcoxon tests)
 #   CIBERSORTx single-cell signature matrix                 (used to deconvolute the bulk RNA-seq, see 06)
-#   STREAM input: raw counts + cell labels per genotype     (-> STREAM_notebooks/, pseudotime trajectories)
 ####################################################################################################
 
 ## ---- PATHS ----------------------------------------------------------------------
@@ -1391,35 +1390,3 @@ signatureMat <- cbind(rownames(signatureMat_26NasalCF_downsampled), signatureMat
 colnames(signatureMat)[1] <- "GeneSymbol"
 write.table(signatureMat, "Outputs_26NasalCFd508_W1282X_wt/Signature_scRNAseq_matrix_26NasalCF_14cellTypes_labeledApr2022_downsampledTo50perc.txt",
             sep = '\t', quote = F, row.names = F)
-
-
-# =================================================================================
-# ================   CREATE MATRICES AND IDENTS FILES FOR STREAM  =================
-# ======================  TO BE RUN ON NIAGARA CLUSTER ============================
-# =================================================================================
-library(Seurat)
-Nasal26Sample.integrated <- readRDS("Outputs_26NasalCFd508_W1282X_wt/Nasal26Sample.SCTintegrated_refbased09_26_57_75_23_352_4V3_40PC_res1.1_labeled_Apr22.rds")
-
-NasalCFd508  <- subset(Nasal26Sample.integrated, subset = genotype.ident == "CF_d508")
-NasalCFW1282X <- subset(Nasal26Sample.integrated, subset = genotype.ident == "CF_W1282X")
-NasalNonCF <- subset(Nasal26Sample.integrated, subset = genotype.ident == "nonCF")
-
-rawcounts_NasalCFd508 <- as.data.frame(as.matrix(GetAssayData(NasalCFd508,assay="RNA", slot = "counts")))
-rawcounts_NasalCFW1282X <- as.data.frame(as.matrix(GetAssayData(NasalCFW1282X,assay="RNA", slot = "counts")))
-rawcounts_NasalNonCF <- as.data.frame(as.matrix(GetAssayData(NasalNonCF,assay="RNA", slot = "counts")))
-
-write.table(rawcounts_NasalCFd508, "Outputs_26NasalCFd508_W1282X_wt/RawCounts_NasalCFd508_11Samples_labeledApr22_forSTREAM.tsv", sep = '\t', quote = F)
-write.table(rawcounts_NasalCFW1282X, "Outputs_26NasalCFd508_W1282X_wt/RawCounts_NasalCFW1282X_5Samples_labeledApr22_forSTREAM.tsv", sep = '\t', quote = F)
-write.table(rawcounts_NasalNonCF, "Outputs_26NasalCFd508_W1282X_wt/RawCounts_NasalNonCF_10Samples_labeledApr22_forSTREAM.tsv", sep = '\t', quote = F)
-
-write.table(as.data.frame(NasalCFd508@meta.data$celltype_labelsApr22),
-            "Outputs_26NasalCFd508_W1282X_wt/CellIdentities_NasalCFd508_11Samples_labeledApr22_forSTREAM.tsv",
-            row.names = F, col.names = F,quote = F )
-write.table(as.data.frame(NasalCFW1282X@meta.data$celltype_labelsApr22),
-            "Outputs_26NasalCFd508_W1282X_wt/CellIdentities_NasalCFW1282X_5Samples_labeledApr22_forSTREAM.tsv",
-            row.names = F, col.names = F,quote = F )
-write.table(as.data.frame(NasalNonCF@meta.data$celltype_labelsApr22),
-            "Outputs_26NasalCFd508_W1282X_wt/CellIdentities_NasalNonCF_10Samples_labeledApr22_forSTREAM.tsv",
-            row.names = F, col.names = F,quote = F )
-
-

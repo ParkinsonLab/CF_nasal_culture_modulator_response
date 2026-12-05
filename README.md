@@ -1,7 +1,7 @@
 # Donor-matched fresh and cultured nasal epithelial samples, reveal gene pathways associated with response to Elexacaftor/Tezacaftor/Ivacaftor
 
 
-This repository contains the R scripts, Python scripts and Jupyter notebooks used for:
+This repository contains the R and Python scripts used for:
 
 - **single-cell RNA-seq** of 26 human nasal epithelial cultures (CF-F508del/F508del, CF-W1282X and non-CF donors);
 - **bulk RNA-seq** of nasal cultures from 34 F508del/F508del donors and non-CF donors, differentiated for 14 or 28 days at air–liquid interface;
@@ -17,9 +17,8 @@ Raw and processed sequencing data are available from [repository and accession n
 
 ```
 single_cell/            scRNA-seq analyses (Seurat, MAST, Dirichlet regression, module scores)
-single_cell/STREAM_notebooks/   pseudotime trajectory analysis (STREAM, Python)
 bulk/                   bulk RNA-seq analyses (DESeq2, fgsea, CIBERSORTx deconvolution, module scores)
-figures/                re-plots of imaging- and infection-related data
+figures/                re-plot of imaging data
 pls/                    PLS regression of bulk RNA-seq on ETI response (Python)
 ```
 
@@ -28,9 +27,7 @@ Scripts are numbered in the order in which they depend on each other. Each scrip
 ## Requirements
 
 **R** (analyses were run with R 4.x; Seurat v3.1):
-Seurat, MAST, DESeq2, fgsea, DirichletReg, vegan, compositions, Tjazi (GitHub: thomazbastiaanssen/Tjazi), overlapping, clusterProfiler, ReactomePA, DOSE, topGO, gage, biomaRt, org.Hs.eg.db, org.Mm.eg.db, GO.db, KEGG.db, genefilter, FactoMineR, ggplot2, ggpubr, ggridges, ggrepel, ggsci, ggtext, ggpp, ggfortify, cowplot, ComplexHeatmap, circlize, pheatmap, RColorBrewer, wesanderson, BacArena (colour palette only), igraph, network, sna, ndtv, RCy3, dplyr, tidyr, tidyverse, reshape2, data.table, readxl, stringr, forcats, scales, Matrix.
-
-**Python** 3.7 with **STREAM** v1.1 (single-cell trajectory reconstruction).
+Seurat, MAST, DESeq2, fgsea, DirichletReg, vegan, compositions, Tjazi (GitHub: thomazbastiaanssen/Tjazi), overlapping, clusterProfiler, ReactomePA, DOSE, topGO, gage, biomaRt, org.Hs.eg.db, org.Mm.eg.db, GO.db, KEGG.db, genefilter, FactoMineR, ggplot2, ggpubr, ggridges, ggrepel, ggsci, ggtext, ggpp, ggfortify, cowplot, ComplexHeatmap, circlize, pheatmap, RColorBrewer, wesanderson, BacArena (colour palette only), igraph, sna, ndtv, RCy3, dplyr, tidyr, tidyverse, reshape2, data.table, readxl, stringr, forcats, scales, Matrix.
 
 **Python** 3.10 for the PLS analysis (`pls/`): numpy, pandas, scipy, scikit-learn, openpyxl, matplotlib, seaborn; the versions used are pinned in `pls/requirements.txt`.
 
@@ -57,8 +54,7 @@ Some steps appear as commented-out code. They were run once interactively, and t
 
 | Script | Analysis | Main outputs |
 |---|---|---|
-| `01_sc_integration_clustering_celltypes_CFTR.R` | QC, SCTransform normalisation, reference-based integration of 26 samples, clustering and cell-type annotation; cell-type proportions per genotype (Dirichlet regression); CFTR expression by cell type and genotype; marker-gene violin plots; Spearman correlations between cell types; CIBERSORTx signature matrix; input files for STREAM | UMAPs, marker violin plots, cell-type abundance plots, CFTR plots and tests, correlation table for the cell-type network, signature matrix |
-| `STREAM_notebooks/01b_STREAM_trajectory_*.ipynb` | Pseudotime trajectories for non-CF, CF-F508del and CF-W1282X cultures | STREAM plots |
+| `01_sc_integration_clustering_celltypes_CFTR.R` | QC, SCTransform normalisation, reference-based integration of 26 samples, clustering and cell-type annotation; cell-type proportions per genotype (Dirichlet regression); CFTR expression by cell type and genotype; marker-gene violin plots; Spearman correlations between cell types; CIBERSORTx signature matrix | UMAPs, marker violin plots, cell-type abundance plots, CFTR plots and tests, correlation table for the cell-type network, signature matrix |
 | `02_sc_DE_MAST_responders_vs_nonresponders.R` | Differential expression (MAST) between cultures with strong and poor in-vitro responses to elexacaftor/tezacaftor/ivacaftor (ETI), across all cells and within each cell type | DEG tables |
 | `03_sc_dirichlet_celltype_proportions_responders_vs_nonresponders.R` | Cell-type proportions in strong vs poor responders (Dirichlet regression) | bar plots, p-value tables |
 | `04_sc_CFTR_expression_by_celltype_and_common_DEG_signatures.R` | Fraction of cells expressing CFTR and each cell type's share of total CFTR expression; genes consistently up/down-regulated in responders for both functional read-outs | CFTR expression plots, gene signature lists |
@@ -76,7 +72,7 @@ Some steps appear as commented-out code. They were run once interactively, and t
 | `08_bulk_fgsea_pathway_subset_and_module_score_correlations.R` | Reactome enrichment ranked by sign(log2FC)·−log10(p); pathway module scores and their correlation with functional response | pathway dot plots, correlation tables |
 | `09_bulk_DESeq2_CF_vs_nonCF_and_volcano_plots.R` | DESeq2 of CF vs non-CF cultures; volcano plots for CF vs non-CF and for strong vs poor responders | volcano plots, DEG tables |
 | `10_bulk_risk_module_scores_top30_top4_genes.R` | 30-gene and 4-gene risk module scores per donor and their correlation with functional response | score tables, scatter plots |
-| `11_bulk_modifier_genes_risk_module_infection_cell_composition.R` | CF modifier genes among responder DEGs (bulk and single-cell); predicted composition ordered by risk score; composition and risk score by chronic *Pseudomonas aeruginosa* infection (PERMANOVA, dispersion test, Dirichlet regression) | dot plots, bar plots, test results |
+| `11_bulk_CIBERSORTx_composition_ordered_by_risk_module_score.R` | Predicted cell-type composition (CIBERSORTx) of each donor, ordered by the 30-gene risk module score | bar plots |
 
 ### PLS regression on ETI response (Python)
 
@@ -97,7 +93,7 @@ python pls/16_pls_plot_scores.py OUTPUT_DIR
 
 | Script | Analysis |
 |---|---|
-| `figures/14_replot_cell_number_vs_response_and_risk_score_by_infection.R` | Cell number from automated image analysis vs functional response (Spearman correlation); risk module score by infection status |
+| `figures/14_replot_cell_number_vs_response.R` | Cell number from automated image analysis vs functional response (Spearman correlation) |
 
 Functional responses (Ussing chamber measurements), immunofluorescence, western blot and qPCR data were analysed separately and are described in the manuscript.
 

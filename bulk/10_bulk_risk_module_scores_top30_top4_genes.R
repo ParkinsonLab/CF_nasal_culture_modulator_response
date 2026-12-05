@@ -4,8 +4,7 @@
 #      and their correlation with the functional response.
 # 
 # Runs on         : HPC cluster (Niagara) and local computer
-# Produces        : Per-donor 30-gene and 4-gene risk module scores (tables used for the risk-score bar plot in 11 and
-#                   for the infected-vs-non-infected risk-score panels drawn in GraphPad Prism; see also 14) and
+# Produces        : Per-donor 30-gene and 4-gene risk module scores (tables used to order the donors in 11) and
 #                   correlation scatter plots with functional rescue. Methods 'Geneset module score calculation in
 #                   bulk RNA-seq data'.
 # Inputs          : DeseqOut_responders_vs_nonresponders_thresh5_*.rds, DeseqOut_top10*.rds, Top30sign_highlyexpressed_*.csv (07),

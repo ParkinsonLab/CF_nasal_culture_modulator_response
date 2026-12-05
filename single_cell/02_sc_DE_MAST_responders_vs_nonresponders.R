@@ -11,7 +11,6 @@
 #                     -> used by 04 (common DEG signatures scored on the UMAP in 05)
 #                   MAST_out/DEgenes_MAST_labeledApr22_Nasal11CFd508_<celltype>_<Fsk770|Inh>_respondersVSnonresponders_.tsv
 #                   DEgenes_sign_11NasalCFd508_byCelltype_2treatments_Fsk770_Inh_resp_vs_nonresp.txt
-#                     -> used by 11 (single-cell modifier-gene dot plot)
 #                   fgsea_out/*.tsv (GO:BP fgsea of the single-cell DEGs; not shown in the manuscript)
 ####################################################################################################
 

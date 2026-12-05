@@ -14,7 +14,7 @@
 #                   Top30sign_highlyexpressed_DEGs_<Fsk770|CFTRInh>_top10resp_vs_top10nonresp.csv  (30-gene risk module)
 #                   fgseaResMultilevel[CollapsedMain]_REACTOME_sign_bulkRNAseq_*_10topresp_vs_10nonresp.tsv
 #                   DeseqOut_responders_vs_nonresponders_thresh5_<fsk770|CFTRInh>_Feb2023.rds (all CF-F508del samples in
-#                   one DESeq2 object; used in 10 and 11 to get normalised counts for module scores)
+#                   one DESeq2 object; used in 10 to get normalised counts for module scores)
 ####################################################################################################
 
 ## ---- PATHS ----------------------------------------------------------------------
