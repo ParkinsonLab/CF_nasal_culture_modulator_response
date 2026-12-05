@@ -1,0 +1,14 @@
+# Python packages for the PLS analysis in pls/
+# (scripts 15_pls_transcriptomic_score_vs_response.py and 16_pls_plot_scores.py).
+# Versions are the ones the analysis was run with (Python 3.10).
+#
+# Install with:
+#   pip install -r pls/requirements.txt
+
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.1
+openpyxl==3.1.5      # reading the .xlsx response files
+matplotlib==3.9.2
+seaborn==0.13.2

@@ -16,3 +16,10 @@
 *.h5ad
 *.pdf
 *.png
+
+# PLS output folder (default of pls/ scripts)
+pls_output/
+
+# Python
+__pycache__/
+*.pyc
