@@ -12,7 +12,6 @@ This repository contains the R scripts, Python scripts and Jupyter notebooks use
 
 Raw and processed sequencing data are available from [repository and accession numbers to be added].
 
-The input files of the PLS analysis (`pls/`) are not part of this repository: the TPM tables of the fresh brushings and day-28 cultures, the gene lists used for filtering, and the Ussing chamber and FEV1 responses per donor are available from [location to be added]. The header of `pls/15_pls_transcriptomic_score_vs_response.py` describes each file.
 
 ## Repository structure
 
